@@ -56,7 +56,7 @@ La jerarquía entre interfaces permite la herencia simple y múltiple. Es decir,
 
 Por pueden construirse dos interfaces, Constantes y Variaciones, y una clase, Factura, que las implementa:
 
-> // Declaracion de la interfaz Constantes
+> Declaración de la interfaz Constantes
 
 > public interface Constantes {
 
@@ -64,7 +64,7 @@ Por pueden construirse dos interfaces, Constantes y Variaciones, y una clase, Fa
 >     double valorMinimo = -0.01;
 > }
 >  
-> // Declaracion de la interfaz Variaciones
+> Declaración de la interfaz Variaciones
 
 > public interface Variaciones {
 
@@ -72,7 +72,7 @@ Por pueden construirse dos interfaces, Constantes y Variaciones, y una clase, Fa
 >     void rebaja(double t);
 > }
 >  
-> // Declaracion de la clase Factura
+> Declaración de la clase Factura
 
 > public class Factura implements Constantes, Variaciones {
 
@@ -114,7 +114,7 @@ Por pueden construirse dos interfaces, Constantes y Variaciones, y una clase, Fa
 
 Si una interfaz implementa otra, incluye todas sus constantes y declaraciones de métodos, aunque puede redefinir tanto constantes como métodos.
 
-Importante: Es peligroso modificar una interfaz ya que las clases dependientes dejan de funcionar hasta que éstas implementen los nuevos métodos.
+* Importante: Es peligroso modificar una interfaz ya que las clases dependientes dejan de funcionar hasta que éstas implementen los nuevos métodos.
 
 Una clase puede simultáneamente descender de otra clase e implementar una o varias interfaces. En este caso la seccion implements se coloca a continuación de extends en la cabecera de declaración de la clase. Por ejemplo:
 
