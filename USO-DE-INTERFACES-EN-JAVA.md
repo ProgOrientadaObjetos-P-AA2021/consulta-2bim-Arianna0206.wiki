@@ -57,18 +57,21 @@ La jerarquía entre interfaces permite la herencia simple y múltiple. Es decir,
 Por pueden construirse dos interfaces, Constantes y Variaciones, y una clase, Factura, que las implementa:
 
 // Declaracion de la interfaz Constantes
+
 public interface Constantes {
     double valorMaximo = 10000000.0;
     double valorMinimo = -0.01;
 }
  
 // Declaracion de la interfaz Variaciones
+
 public interface Variaciones {
     void asignaValor(double x);
     void rebaja(double t);
 }
  
 // Declaracion de la clase Factura
+
 public class Factura implements Constantes, Variaciones {
     private double totalSinIVA;
     public final static double IVA = 0.16;
