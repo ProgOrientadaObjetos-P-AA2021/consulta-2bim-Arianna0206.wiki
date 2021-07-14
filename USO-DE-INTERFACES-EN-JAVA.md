@@ -38,14 +38,10 @@ Esta cabecera con la palabra implements implica la obligación de la clase Acumu
 > public class PruebaAcumulador {
 
 >     public static void main (String [] args) {
-
->         Acumulador p = new Acumulador(25);
-
->         p.incremento(12);
-
->         System.out.println(p.daValor());
-
->     }
+      Acumulador p = new Acumulador(25);
+      p.incremento(12);
+      System.out.println(p.daValor());
+      }
 > }
 
 La compilación y posterior ejecución del código anterior origina la siguiente salida por pantalla:
