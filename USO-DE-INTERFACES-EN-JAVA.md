@@ -20,15 +20,15 @@ Para declarar una clase que implemente una interfaz es necesario utilizar la pal
 > public class Acumulador implements Modificacion {
     > private int valor;
  
-    > public Acumulador (int i) {
-        > this.valor = i;
-    > }
+     public Acumulador (int i) {
+         this.valor = i;
+     }
  
-    > public int daValor () {
-        > return this.valor;
-   >  }
+     public int daValor () {
+         return this.valor;
+     }
  
-   >  public void incremento (int a) {
-       >  this.valor += a;
-   >  }
-> }
+     public void incremento (int a) {
+         this.valor += a;
+     }
+ }
