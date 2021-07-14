@@ -25,3 +25,10 @@ Posteriormente el zoo consigue presupuesto extra y compra una pareja de avestruc
 
 No nos podemos olvidar tampoco de los pingüinos, necesitamos un método para nadar.
 
+![imagen 1](https://raw.githubusercontent.com/ProgOrientadaObjetos-P-AA2021/consulta-2bim-Arianna0206/main/fullsizeoutput_2fb.jpeg)
+
+El problema viene con que, por ejemplo, el avestruz tiene que implementar métodos que no usa, y con la llegada del pingüino tuvo que cambiar innecesariamente para implementar el método de nadar.
+
+Una forma correcta de haber modelado el problema seria haber dividido la interfaz en otras mas pequeñas de esta manera
+
+
