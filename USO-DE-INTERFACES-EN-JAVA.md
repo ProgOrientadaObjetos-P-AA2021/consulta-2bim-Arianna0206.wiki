@@ -46,9 +46,73 @@ Esta cabecera con la palabra implements implica la obligación de la clase Acumu
 
 La compilación y posterior ejecución del código anterior origina la siguiente salida por pantalla:
 
-  > $>javac PruebaAcumulador.java
->    $>java PruebaAcumulador
 >     37
 
 La clase Acumulador tendría también la posibilidad de utilizar directamente las constantes declaradas en la interfaz si las hubiera.
 Para poder emplear una constante declarada en una interfaz, las clases que no implementen esa interfaz deben anteponer el identificador de la interfaz al de la constante.
+
+### Jerarquía entre interfaces 
+La jerarquía entre interfaces permite la herencia simple y múltiple. Es decir, tanto la declaración de una clase, como la de una interfaz pueden incluir la implementación de otras interfaces. Los identificadores de las interfaces se separan por comas. 
+
+Por pueden construirse dos interfaces, Constantes y Variaciones, y una clase, Factura, que las implementa:
+
+// Declaracion de la interfaz Constantes
+public interface Constantes {
+    double valorMaximo = 10000000.0;
+    double valorMinimo = -0.01;
+}
+ 
+// Declaracion de la interfaz Variaciones
+public interface Variaciones {
+    void asignaValor(double x);
+    void rebaja(double t);
+}
+ 
+// Declaracion de la clase Factura
+public class Factura implements Constantes, Variaciones {
+    private double totalSinIVA;
+    public final static double IVA = 0.16;
+ 
+    public double sinIVA() {
+        return this.totalSinIVA;
+    }
+ 
+    public double conIVA() {
+        return this.totalSinIVA * (1+IVA);
+    }
+ 
+    public void asignaValor(double x) {
+        if (this.valorMinimo<x)
+            this.totalSinIVA=x;
+        else
+            this.totalSinIVA=0;
+    }
+ 
+    public void rebaja(double t) {
+        this.totalSinIVA *= (1-t/100);
+    }
+ 
+    public static void main (String [] args) {
+        factura a = new Factura();
+        a.asignaValor(250.0);
+ 
+        System.out.println("El precio sin IVA es: " + a.sinIVA());
+        System.out.println("El precio con IVA es: " + a.conIVA());
+        System.out.println("Rebajado durante el mes de mayo un 20%");
+ 
+        a.rebaja(20);
+        System.out.println("Rebajado sin IVA es: " + a.sinIVA());
+        System.out.println("Rebajado con IVA es: " + a.conIVA());
+    }
+}
+
+Si una interfaz implementa otra, incluye todas sus constantes y declaraciones de métodos, aunque puede redefinir tanto constantes como métodos.
+
+Importante: Es peligroso modificar una interfaz ya que las clases dependientes dejan de funcionar hasta que éstas implementen los nuevos métodos.
+
+Una clase puede simultáneamente descender de otra clase e implementar una o varias interfaces. En este caso la seccion implements se coloca a continuación de extends en la cabecera de declaración de la clase. Por ejemplo:
+
+public class ClaseDescendiente extends ClaseAscendiente implements Interfaz {
+    ...
+}
+
