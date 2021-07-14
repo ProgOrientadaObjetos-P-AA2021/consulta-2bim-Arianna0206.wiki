@@ -32,3 +32,5 @@ El problema viene con que, por ejemplo, el avestruz tiene que implementar métod
 Una forma correcta de haber modelado el problema seria haber dividido la interfaz en otras mas pequeñas de esta manera
 
 ![imagen 2](https://raw.githubusercontent.com/ProgOrientadaObjetos-P-AA2021/consulta-2bim-Arianna0206/main/fullsizeoutput_2fc.jpeg)
+
+De esta manera cada pájaro concreto solo tiene lo que realmente necesita y se pueden añadir nuevas clases sin modificar otras zonas que no estén afectadas.
