@@ -56,58 +56,61 @@ La jerarquía entre interfaces permite la herencia simple y múltiple. Es decir,
 
 Por pueden construirse dos interfaces, Constantes y Variaciones, y una clase, Factura, que las implementa:
 
-// Declaracion de la interfaz Constantes
+> // Declaracion de la interfaz Constantes
 
-public interface Constantes {
-    double valorMaximo = 10000000.0;
-    double valorMinimo = -0.01;
-}
- 
-// Declaracion de la interfaz Variaciones
+> public interface Constantes {
 
-public interface Variaciones {
-    void asignaValor(double x);
-    void rebaja(double t);
-}
- 
-// Declaracion de la clase Factura
+>     double valorMaximo = 10000000.0;
+>     double valorMinimo = -0.01;
+> }
+>  
+> // Declaracion de la interfaz Variaciones
 
-public class Factura implements Constantes, Variaciones {
-    private double totalSinIVA;
-    public final static double IVA = 0.16;
- 
-    public double sinIVA() {
-        return this.totalSinIVA;
-    }
- 
-    public double conIVA() {
-        return this.totalSinIVA * (1+IVA);
-    }
- 
-    public void asignaValor(double x) {
-        if (this.valorMinimo<x)
-            this.totalSinIVA=x;
-        else
-            this.totalSinIVA=0;
-    }
- 
-    public void rebaja(double t) {
-        this.totalSinIVA *= (1-t/100);
-    }
- 
-    public static void main (String [] args) {
-        factura a = new Factura();
-        a.asignaValor(250.0);
- 
-        System.out.println("El precio sin IVA es: " + a.sinIVA());
-        System.out.println("El precio con IVA es: " + a.conIVA());
-        System.out.println("Rebajado durante el mes de mayo un 20%");
- 
-        a.rebaja(20);
-        System.out.println("Rebajado sin IVA es: " + a.sinIVA());
-        System.out.println("Rebajado con IVA es: " + a.conIVA());
-    }
-}
+> public interface Variaciones {
+
+>     void asignaValor(double x);
+>     void rebaja(double t);
+> }
+>  
+> // Declaracion de la clase Factura
+
+> public class Factura implements Constantes, Variaciones {
+
+>     private double totalSinIVA;
+>     public final static double IVA = 0.16;
+>  
+>     public double sinIVA() {
+>         return this.totalSinIVA;
+>     }
+>  
+>     public double conIVA() {
+>         return this.totalSinIVA * (1+IVA);
+>     }
+>  
+>     public void asignaValor(double x) {
+>         if (this.valorMinimo<x)
+>             this.totalSinIVA=x;
+>         else
+>             this.totalSinIVA=0;
+>     }
+>  
+>     public void rebaja(double t) {
+>         this.totalSinIVA *= (1-t/100);
+>     }
+>  
+>     public static void main (String [] args) {
+>         factura a = new Factura();
+>         a.asignaValor(250.0);
+>  
+>         System.out.println("El precio sin IVA es: " + a.sinIVA());
+>         System.out.println("El precio con IVA es: " + a.conIVA());
+>         System.out.println("Rebajado durante el mes de mayo un 20%");
+>  
+>         a.rebaja(20);
+>         System.out.println("Rebajado sin IVA es: " + a.sinIVA());
+>         System.out.println("Rebajado con IVA es: " + a.conIVA());
+>     }
+> }
 
 Si una interfaz implementa otra, incluye todas sus constantes y declaraciones de métodos, aunque puede redefinir tanto constantes como métodos.
 
