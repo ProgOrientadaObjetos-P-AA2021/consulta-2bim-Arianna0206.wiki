@@ -17,8 +17,8 @@ La declaración de una interfaz es similar a una clase, aunque emplea la palabra
 
 Para declarar una clase que implemente una interfaz es necesario utilizar la palabra reservada implements en la cabecera de declaración de la clase. Las cabeceras de los métodos (identificador y número y tipo de parámetros) deben aparecer en la clase tal y como aparecen en la interfaz implementada. Por ejemplo, la clase Acumulador implementa la interfaz Modificacion y por lo tanto debe declarar un método incremento:
 
-> public class Acumulador implements Modificacion {
-    > private int valor;
+ public class Acumulador implements Modificacion {
+     private int valor;
  
      public Acumulador (int i) {
          this.valor = i;
