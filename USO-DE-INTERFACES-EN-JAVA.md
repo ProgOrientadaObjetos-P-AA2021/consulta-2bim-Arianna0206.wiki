@@ -8,3 +8,7 @@ Una interfaz puede parecer similar a una clase abstracta, pero existen una serie
 > * Una interfaz no declara variables de instancia.
 > * Una clase puede implementar varias interfaces, pero sólo puede tener una clase ascendiente directa.
 > * Una clase abstracta pertenece a una jerarquía de clases mientras que una interfaz no pertenece a una jerarquía de clases. En consecuencia, clases sin relación de herencia pueden implementar la misma interfaz.
+
+La declaración de una interfaz es similar a una clase, aunque emplea la palabra reservada interface en lugar de class y no incluye ni la declaración de variables de instancia ni la implementación del cuerpo de los métodos (sólo las cabeceras). La sintaxis de declaración de una interfaz es la siguiente:
+      > public interface IdentificadorInterfaz {
+         } 
