@@ -24,3 +24,4 @@ Pensamos en loros, flamencos, gaviotas, aves rapaces y gorriones, por lo que imp
 Posteriormente el zoo consigue presupuesto extra y compra una pareja de avestruces, por lo que definimos también el método correr.
 
 No nos podemos olvidar tampoco de los pingüinos, necesitamos un método para nadar.
+
